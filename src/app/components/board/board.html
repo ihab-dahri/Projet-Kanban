@@ -1,0 +1,48 @@
+<div class="board-container">
+  <h1>Task list</h1>
+  
+  <div class="columns-wrapper">
+    <div class="column">
+      <div class="column-header">TODO</div>
+      @for (task of getTodoTasks(); track task.id) {
+        <div class="task-card">
+          <h3>#{{task.id}} {{task.title}}</h3>
+          <p>{{task.description}}</p>
+          <div class="actions">
+            <button (click)="onChangeStatus(task.id, 'DOING')">Passer en Doing</button>
+            <button class="delete-btn" (click)="onDelete(task.id)">Supprimer</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="column">
+      <div class="column-header">DOING</div>
+      @for (task of getDoingTasks(); track task.id) {
+        <div class="task-card">
+          <h3>#{{task.id}} {{task.title}}</h3>
+          <p>{{task.description}}</p>
+          <div class="actions">
+            <button (click)="onChangeStatus(task.id, 'TODO')">&lt;- Todo</button>
+            <button (click)="onChangeStatus(task.id, 'DONE')">Done -&gt;</button>
+            <button class="delete-btn" (click)="onDelete(task.id)">Supprimer</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="column">
+      <div class="column-header">DONE</div>
+      @for (task of getDoneTasks(); track task.id) {
+        <div class="task-card">
+          <h3>#{{task.id}} {{task.title}}</h3>
+          <p>{{task.description}}</p>
+          <div class="actions">
+            <button (click)="onChangeStatus(task.id, 'DOING')">&lt;- Retour Doing</button>
+            <button class="delete-btn" (click)="onDelete(task.id)">Supprimer</button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
